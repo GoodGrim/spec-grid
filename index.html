@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spec Grid | Test matrix builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <svg aria-hidden="true" viewBox="0 0 34 34" width="32" height="32" fill="#4047de">
+      <path d="M1 1h14v14H1zm18 18h14v14H19zM1 19h14v14H1z"/>
+      <circle cx="26" cy="8" r="7" fill="#27bad8"/>
+    </svg>
+    <b>Spec Grid</b>
+    <button id="demo">Reset demo</button>
+    <button id="download" class="primary">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>
+      Export CSV
+    </button>
+  </div></header>
+  <main class="wrap">
+    <section class="banner">
+      <div><small>QA WORKSPACE</small><h1>Test matrix</h1></div>
+      <dl aria-live="polite">
+        <div><dt>Combinations</dt><dd id="total"></dd></div>
+        <div><dt>Excluded</dt><dd id="excluded"></dd></div>
+        <div><dt>Test cases</dt><dd id="valid"></dd></div>
+      </dl>
+    </section>
+    <div class="layout">
+      <div class="settings">
+        <section>
+          <div class="row"><h2>Parameters</h2><button id="add">+ Add parameter</button></div>
+          <p>Separate values with commas. Up to 1,000 combinations before exclusions.</p>
+          <div id="fields"></div>
+        </section>
+        <section>
+          <h2>Incompatible pairs</h2>
+          <p>Skip cases that contain both selected values.</p>
+          <div id="rules"></div>
+          <div class="pair">
+            <select id="left" aria-label="First value"></select>
+            <select id="right" aria-label="Second value"></select>
+          </div>
+          <button id="block">+ Exclude pair</button>
+          <p id="ruleError" role="alert"></p>
+        </section>
+      </div>
+      <section class="result">
+        <div class="row"><h2>Generated cases</h2><span id="status"></span></div>
+        <p id="error" role="alert"></p>
+        <div id="scroll" tabindex="0" role="region" aria-label="Scrollable test matrix">
+          <table id="matrix" aria-label="Generated test cases"><thead></thead><tbody></tbody></table>
+        </div>
+        <div id="pages">
+          <button id="back" aria-label="Previous page">←</button><span id="page"></span>
+          <button id="next" aria-label="Next page">→</button>
+        </div>
+      </section>
+    </div>
+    <footer>Everything runs in your browser. Refreshing restores the demo.</footer>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
